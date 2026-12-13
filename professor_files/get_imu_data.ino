@@ -21,8 +21,6 @@
 //Timer timer(MILLIS);
 Timer timer(MICROS);
 
-RunningMedian samples = RunningMedian(5);
-
 ICM20600 icm20600(true);
 
 float Z_filtered;
@@ -30,25 +28,14 @@ float X, Y, Z;
 float wx, wx_filtered, wx_median, wy, wz;
 char str1[30], str2[30], str3[30], str4[30], str5[30], str6[30], str123[50], str_time[30];
 int counter = 0;
-
-/*
 // Check:  https://github.com/Seeed-Studio/Grove_6Axis_Accelerometer_And_Gyroscope_BMI088/blob/master/BMI088.h
+// IMU measurement range configuration
 
-enum acc_scale_type_t { // measurement rage
-    RANGE_3G = 0x00, //
-    RANGE_6G = 0x01, //
-    RANGE_12G = 0x02, //
-    RANGE_24G = 0x03, //
-};
+// Available: RANGE_2G, RANGE_4G, RANGE_8G, RANGE_16G
+const acc_scale_type_t ACC_RANGE = RANGE_4G;
 
-enum gyro_scale_type_t { // measurement rage
-    RANGE_2000 = 0x00, //
-    RANGE_1000 = 0x01, //
-    RANGE_500 = 0x02, //
-    RANGE_250 = 0x03, //
-    RANGE_125 = 0x04, //
-};
-*/
+// Available: RANGE_250_DPS, RANGE_500_DPS, RANGE_1K_DPS, RANGE_2K_DPS
+const gyro_scale_type_t GYRO_RANGE = RANGE_2K_DPS;
 
 File myFile;
 
@@ -56,12 +43,12 @@ void setup() {
 
   Wire.begin();
   Serial.begin(9600);
+
   icm20600.initialize();
-    // icm20600.reset();
+  icm20600.reset();
 
-
-  icm20600.setAccScaleRange(0x00);
-  //icm20600.setGyroRange(0x04);
+  icm20600.setAccScaleRange(ACC_RANGE);
+  icm20600.setGyroScaleRange(GYRO_RANGE);
   
   // Open serial communications and wait for port to open:
   // Serial.begin(9600);
@@ -110,16 +97,16 @@ void setup() {
 
 void loop() { 
 
-  X = icm20600.getAccelerationX();
-  Y = icm20600.getAccelerationY();
-  Z = icm20600.getAccelerationZ();
+  X = icm20600.getRawAccelerationX();
+  Y = icm20600.getRawAccelerationY();
+  Z = icm20600.getRawAccelerationZ();
 
   samples.add(Z);
   Z_filtered = samples.getMedian();
   
-  wx = icm20600.getGyroscopeX();
-  wy = icm20600.getGyroscopeY();
-  wz = icm20600.getGyroscopeZ();
+  wx = icm20600.getRawGyroscopeX();
+  wy = icm20600.getRawGyroscopeY();
+  wz = icm20600.getRawGyroscopeZ();
 
   dtostrf(X,8,1,str1);
   dtostrf(Y,8,1,str2);
