@@ -5,7 +5,7 @@ import serial
 
 
 PORT = "COM3"
-BAUD_RATE = 9600
+BAUD_RATE = 115200 # must match with aquisition script
 CSV_PATH = Path(__file__).resolve().with_name("data.csv")
 COLUMNS = ("time_us", "ax_mg", "ay_mg", "az_mg", "gx_dps", "gy_dps", "gz_dps")
 

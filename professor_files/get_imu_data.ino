@@ -24,9 +24,9 @@ Timer timer(MICROS);
 ICM20600 icm20600(true);
 
 float Z_filtered;
-float X, Y, Z;
-float wx, wx_filtered, wx_median, wy, wz;
-char str1[30], str2[30], str3[30], str4[30], str5[30], str6[30], str123[50], str_time[30];
+int16_t X, Y, Z;
+int16_t wx, wy, wz;
+char str1[30], str2[30], str3[30], str4[30], str5[30], str6[30], str123[100], str_time[30];
 int counter = 0;
 // Check:  https://github.com/Seeed-Studio/Grove_6Axis_Accelerometer_And_Gyroscope_BMI088/blob/master/BMI088.h
 // IMU measurement range configuration
@@ -42,7 +42,7 @@ File myFile;
 void setup() {
 
   Wire.begin();
-  Serial.begin(9600);
+  Serial.begin(115200); // this corresponds to a smaller transmission time allowing for a larger sampling frequency
 
   icm20600.initialize();
   icm20600.reset();
@@ -100,20 +100,17 @@ void loop() {
   X = icm20600.getRawAccelerationX();
   Y = icm20600.getRawAccelerationY();
   Z = icm20600.getRawAccelerationZ();
-
-  samples.add(Z);
-  Z_filtered = samples.getMedian();
   
   wx = icm20600.getRawGyroscopeX();
   wy = icm20600.getRawGyroscopeY();
   wz = icm20600.getRawGyroscopeZ();
 
-  dtostrf(X,8,1,str1);
-  dtostrf(Y,8,1,str2);
-  dtostrf(Z,8,1,str3);
-  dtostrf(wx,8,1,str4);
-  dtostrf(wy,8,1,str5);
-  dtostrf(wz,8,1,str6);
+  dtostrf(X,8,0,str1);
+  dtostrf(Y,8,0,str2);
+  dtostrf(Z,8,0,str3);
+  dtostrf(wx,8,0,str4);
+  dtostrf(wy,8,0,str5);
+  dtostrf(wz,8,0,str6);
 
   dtostrf(timer.read(), 8,1,str_time);
 
