@@ -61,7 +61,7 @@ def read_and_wait(ser, writer):
             aX, aY, aZ, wx, wy, wz
         )
         
-        writer.writerow([aX, aY, aZ, wx, wy, wz])
+        writer.writerow([time_us,aX, aY, aZ, wx, wy, wz])
         print(time_us, aX, aY, aZ, wx, wy, wz)
 
 
