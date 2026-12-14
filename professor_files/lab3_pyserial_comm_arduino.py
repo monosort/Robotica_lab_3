@@ -17,7 +17,7 @@ GYRO_RANGE = 2000   # deg/s
 ACC_SCALE = ACC_RANGE * 1000 / 32768
 GYRO_SCALE = GYRO_RANGE / 32768
 
-def convert_raw_imu(ax, ay, az, wx, wy, wz):
+def convert_raw_imu(aX, aY, aZ, wx, wy, wz):
 
      # Accelerometer: raw -> mg
     aX = aX * ACC_SCALE
@@ -61,7 +61,7 @@ def read_and_wait(ser, writer):
             aX, aY, aZ, wx, wy, wz
         )
         
-        writer.writerow(fields)
+        writer.writerow([aX, aY, aZ, wx, wy, wz])
         print(time_us, aX, aY, aZ, wx, wy, wz)
 
 
