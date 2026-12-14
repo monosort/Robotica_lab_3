@@ -9,6 +9,28 @@ BAUD_RATE = 115200 # must match with aquisition script
 CSV_PATH = Path(__file__).resolve().with_name("data.csv")
 COLUMNS = ("time_us", "ax_mg", "ay_mg", "az_mg", "gx_dps", "gy_dps", "gz_dps")
 
+# IMU measurement ranges
+ACC_RANGE = 4       # g
+GYRO_RANGE = 2000   # deg/s
+
+# Conversion factors
+ACC_SCALE = ACC_RANGE * 1000 / 32768
+GYRO_SCALE = GYRO_RANGE / 32768
+
+def convert_raw_imu(ax, ay, az, wx, wy, wz):
+
+     # Accelerometer: raw -> mg
+    aX = aX * ACC_SCALE
+    aY = aY * ACC_SCALE
+    aZ = aZ * ACC_SCALE
+
+    # Gyroscope: raw -> deg/s
+    wx = wx * GYRO_SCALE
+    wy = wy * GYRO_SCALE
+    wz = wz * GYRO_SCALE
+
+    return aX, aY, aZ, wx, wy, wz
+
 
 def read_and_wait(ser, writer):
     pending = bytearray()
@@ -28,14 +50,19 @@ def read_and_wait(ser, writer):
             continue
 
         try:
-            for field in fields:
-                float(field)
+            time_us, aX, aY, aZ, wx, wy, wz = map(float, fields)
+
         except ValueError:
             print("Skipped:", line)
             continue
 
+        # Convert raw measurements into mg and deg/s
+        aX, aY, aZ, wx, wy, wz = convert_raw_imu(
+            aX, aY, aZ, wx, wy, wz
+        )
+        
         writer.writerow(fields)
-        print(line)
+        print(time_us, aX, aY, aZ, wx, wy, wz)
 
 
 def main():
