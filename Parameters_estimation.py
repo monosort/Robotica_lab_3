@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 ###################################################################################################
 
 # Read the previously saved data
-Noise_data = np.loadtxt("tests_data/henrique/optimized_aquisition_rest_2.csv", delimiter=",", skiprows=1, ndmin=2)
+Noise_data = np.loadtxt("data.csv", delimiter=",", skiprows=1, ndmin=2)
 
 time_us = Noise_data[:, 0]
 X = Noise_data[:, 1]
