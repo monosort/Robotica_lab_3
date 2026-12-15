@@ -26,14 +26,15 @@ def stationary_mask(samples, threshold=3.5):
 
     keep = ~np.any(outliers, axis=1)
 
-    return keep, lower_bound, upper_bound
+    return keep, lower_bound, upper_bound, outliers
 
 
 ###################################################################################################
 # Plotting the data
 ###################################################################################################
 
-def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
+def plot_data(time_s, raw, keep_acc=None, keep_gyro=None,
+              lower_bound=None, upper_bound=None, outliers=None):
 
     X, Y, Z, wx, wy, wz = raw.T
 
@@ -56,6 +57,12 @@ def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
             label="Raw measurements"
         )
 
+        # Select the corresponding sensor mask
+        if i < 3:
+            keep = keep_acc
+        else:
+            keep = keep_gyro
+
         if keep is not None:
 
             # Upper and lower decision boundaries
@@ -76,14 +83,28 @@ def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
                     linewidth=1
                 )
 
-            # Rejected samples
+            # Measurements rejected because of another axis
+            indirect_rejection = (~keep) & (~outliers[:, i])
+
             axes[i].scatter(
-                time_s[~keep],
-                signals[i][~keep],
-                color="red",
+                time_s[indirect_rejection],
+                signals[i][indirect_rejection],
+                color="darkorange",
                 s=10,
+                linewidths=0,
                 zorder=3,
-                label="Rejected samples"
+                label="Rejected due to another axis"
+            )
+
+            # Measurements exceeding their own boundaries
+            axes[i].scatter(
+                time_s[outliers[:, i]],
+                signals[i][outliers[:, i]],
+                color="red",
+                s=18,
+                linewidths=0,
+                zorder=4,
+                label="Outliers"
             )
 
         axes[i].set_title(labels[i])
@@ -92,7 +113,7 @@ def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
         axes[i].grid(True)
 
     # Shared legend
-    if keep is not None:
+    if keep_acc is not None:
 
         handles, legend_labels = axes[0].get_legend_handles_labels()
 
@@ -100,7 +121,7 @@ def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
             handles,
             legend_labels,
             loc="lower center",
-            ncol=3
+            ncol=4
         )
 
         plt.tight_layout(rect=[0, 0.05, 1, 1])
@@ -110,15 +131,15 @@ def plot_data(time_s, raw, keep=None, lower_bound=None, upper_bound=None):
         plt.tight_layout()
 
     plt.show()
-
-
 ###################################################################################################
 # Parameter estimation
 ###################################################################################################
 
-def estimate_parameters(data):
+def estimate_parameters(acc_data, gyro_data):
 
-    X, Y, Z, wx, wy, wz = data.T
+    X, Y, Z = acc_data.T
+
+    wx, wy, wz = gyro_data.T
 
     # Mean of the measurements of the accelerometer
     X_bias = np.mean(X)
@@ -184,11 +205,11 @@ def save_parameters(acc_parameters, gyro_parameters):
 # Main
 ###################################################################################################
 
-def main(outlier_rejection=True):
+def main(outlier_rejection=False):
 
     # Read the previously saved data
-    #filename = "tests_data/henrique/optimized_ino_aquisition_rest.csv"
-    filename = "tests_data/henrique/optimized_aquisition_rest_2.csv"
+    filename = "tests_data/henrique/optimized_ino_aquisition_rest.csv"
+    #filename = "tests_data/henrique/optimized_aquisition_rest_2.csv"
 
     Noise_data = np.loadtxt(
         filename, delimiter=",", skiprows=1, ndmin=2
@@ -200,25 +221,42 @@ def main(outlier_rejection=True):
 
     raw = Noise_data[:, 1:7]
 
+    acc_raw = raw[:, :3]
+    gyro_raw = raw[:, 3:]
+
     # Outlier rejection
     if outlier_rejection:
 
-        keep, lower_bound, upper_bound = stationary_mask(raw)
+        keep_acc, lower_acc, upper_acc, outliers_acc = stationary_mask(acc_raw)
 
-        clean = raw[keep]
+        keep_gyro, lower_gyro, upper_gyro, outliers_gyro = stationary_mask(gyro_raw)
 
-        print(f"Rejected {len(raw) - len(clean)}/{len(raw)} samples")
+        acc_clean = acc_raw[keep_acc]
+        gyro_clean = gyro_raw[keep_gyro]
 
-        plot_data(time_s, raw, keep, lower_bound, upper_bound)
+        print(f"Accelerometer: Rejected {len(raw) - len(acc_clean)}/{len(raw)} samples")
+        print(f"Gyroscope: Rejected {len(raw) - len(gyro_clean)}/{len(raw)} samples")
+
+        # Combine decision boundaries and outliers for plotting
+        lower_bound = np.concatenate((lower_acc, lower_gyro))
+        upper_bound = np.concatenate((upper_acc, upper_gyro))
+
+        outliers = np.hstack((outliers_acc, outliers_gyro))
+
+        plot_data(time_s, raw, keep_acc, keep_gyro,
+                  lower_bound, upper_bound, outliers)
 
     else:
 
-        clean = raw
+        acc_clean = acc_raw
+        gyro_clean = gyro_raw
 
         plot_data(time_s, raw)
 
     # Parameter estimation
-    acc_parameters, gyro_parameters = estimate_parameters(clean)
+    acc_parameters, gyro_parameters = estimate_parameters(
+        acc_clean, gyro_clean
+    )
 
     # Saving parameters
     save_parameters(acc_parameters, gyro_parameters)
@@ -228,4 +266,4 @@ def main(outlier_rejection=True):
 
 if __name__ == "__main__":
 
-    main(outlier_rejection=True)
+    main(outlier_rejection=False)
