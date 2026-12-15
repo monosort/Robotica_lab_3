@@ -7,7 +7,7 @@ from scipy.signal import medfilt
 #################################################################################################
 
 acc_parameters = np.load("acc_parameters.npz")["arr_0"]
-gyro_parameters = np.load("acc_parameters.npz")["arr_0"]
+gyro_parameters = np.load("gyro_parameters.npz")["arr_0"]
 
 X_bias = acc_parameters[0, 0]
 Y_bias = acc_parameters[0, 1]
