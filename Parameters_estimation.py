@@ -177,6 +177,18 @@ def estimate_parameters(acc_data, gyro_data):
     print(f"wy_std: {wy_std:.4f}")
     print(f"wz_std: {wz_std:.4f}")
 
+    # Accelerometer noise covariance matrix
+    acc_cov = np.cov(acc_data, rowvar=False, ddof=0)
+
+    # Gyroscope noise covariance matrix
+    gyro_cov = np.cov(gyro_data, rowvar=False, ddof=0)
+
+    print("\nAccelerometer covariance matrix:")
+    print(acc_cov)
+
+    print("\nGyroscope covariance matrix:")
+    print(gyro_cov)
+
     # Accelerometer and gyroscope parameters
     acc_parameters = np.array([
         [X_bias, Y_bias, Z_bias],
@@ -188,24 +200,34 @@ def estimate_parameters(acc_data, gyro_data):
         [wx_std, wy_std, wz_std]
     ])
 
-    return acc_parameters, gyro_parameters
+    return acc_parameters, gyro_parameters, acc_cov, gyro_cov
 
 
 ###################################################################################################
 # Saving parameters
 ###################################################################################################
 
-def save_parameters(acc_parameters, gyro_parameters):
+def save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov):
 
-    np.savez("acc_parameters.npz", acc_parameters)
-    np.savez("gyro_parameters.npz", gyro_parameters)
+    np.savez(
+        "acc_parameters.npz",
+        acc_parameters,
+        covariance=acc_cov
+    )
+
+    np.savez(
+        "gyro_parameters.npz",
+        gyro_parameters,
+        covariance=gyro_cov
+    )
+
 
 
 ###################################################################################################
 # Main
 ###################################################################################################
 
-def main(outlier_rejection=False):
+def main(outlier_rejection=True):
 
     # Read the previously saved data
     filename = "tests_data/henrique/optimized_ino_aquisition_rest.csv"
@@ -254,16 +276,16 @@ def main(outlier_rejection=False):
         plot_data(time_s, raw)
 
     # Parameter estimation
-    acc_parameters, gyro_parameters = estimate_parameters(
+    acc_parameters, gyro_parameters, acc_cov, gyro_cov = estimate_parameters(
         acc_clean, gyro_clean
     )
 
     # Saving parameters
-    save_parameters(acc_parameters, gyro_parameters)
+    save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov)
 
 
 ###################################################################################################
 
 if __name__ == "__main__":
 
-    main(outlier_rejection=False)
+    main(outlier_rejection=True)

@@ -1,0 +1,45 @@
+{
+    "configuration": {
+        "filename": "tests_data/henrique/punch_optimized_aquisition_2.csv",
+        "filter": "sma",
+        "M": 11
+    },
+    "results": {
+        "X": {
+            "unit": "mg",
+            "original_std": 193.45677642791833,
+            "filtered_std": 186.35005694733934,
+            "reduction_percentage": 3.6735438333052857
+        },
+        "Y": {
+            "unit": "mg",
+            "original_std": 77.54320867512287,
+            "filtered_std": 66.39950540540674,
+            "reduction_percentage": 14.37095970119587
+        },
+        "Z": {
+            "unit": "mg",
+            "original_std": 55.905533104389214,
+            "filtered_std": 47.76818489417318,
+            "reduction_percentage": 14.555532803920546
+        },
+        "wx": {
+            "unit": "deg/s",
+            "original_std": 12.17399779630188,
+            "filtered_std": 9.29385117365905,
+            "reduction_percentage": 23.658182552963314
+        },
+        "wy": {
+            "unit": "deg/s",
+            "original_std": 13.55738873560759,
+            "filtered_std": 12.510275773464086,
+            "reduction_percentage": 7.72355932668163
+        },
+        "wz": {
+            "unit": "deg/s",
+            "original_std": 10.861936955287026,
+            "filtered_std": 8.678871598929922,
+            "reduction_percentage": 20.098306272110168
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "configuration": {
+        "filename": "tests_data/henrique/optimized_aquisition_rest_2.csv",
+        "filter": "ema",
+        "M": 11,
+        "alpha": 0.16666666666666666
+    },
+    "results": {
+        "X": {
+            "unit": "mg",
+            "original_std": 2.689279408064441,
+            "filtered_std": 1.2203869229514914,
+            "reduction_percentage": 54.620300170674994
+        },
+        "Y": {
+            "unit": "mg",
+            "original_std": 2.394253916715769,
+            "filtered_std": 0.7649568275684661,
+            "reduction_percentage": 68.0503048474588
+        },
+        "Z": {
+            "unit": "mg",
+            "original_std": 1.9662664653464483,
+            "filtered_std": 0.639625714697782,
+            "reduction_percentage": 67.47003898146214
+        },
+        "wx": {
+            "unit": "deg/s",
+            "original_std": 0.11576074870958722,
+            "filtered_std": 0.037312043374424286,
+            "reduction_percentage": 67.76796643909911
+        },
+        "wy": {
+            "unit": "deg/s",
+            "original_std": 0.12290663105058043,
+            "filtered_std": 0.04108801010931632,
+            "reduction_percentage": 66.56973691483972
+        },
+        "wz": {
+            "unit": "deg/s",
+            "original_std": 0.14539985671523328,
+            "filtered_std": 0.04490450890633605,
+            "reduction_percentage": 69.1165384060303
+        }
+    }
+}

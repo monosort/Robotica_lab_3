@@ -1,0 +1,45 @@
+{
+    "configuration": {
+        "filename": "tests_data/henrique/wave_optimized_aquisition_1.csv",
+        "filter": "sma",
+        "M": 11
+    },
+    "results": {
+        "X": {
+            "unit": "mg",
+            "original_std": 222.62790889824612,
+            "filtered_std": 215.57043219291927,
+            "reduction_percentage": 3.1700772559259525
+        },
+        "Y": {
+            "unit": "mg",
+            "original_std": 832.8842491276527,
+            "filtered_std": 821.8335904523793,
+            "reduction_percentage": 1.32679405173619
+        },
+        "Z": {
+            "unit": "mg",
+            "original_std": 142.11852950681305,
+            "filtered_std": 137.7313668665253,
+            "reduction_percentage": 3.0869744117901514
+        },
+        "wx": {
+            "unit": "deg/s",
+            "original_std": 25.246476824176035,
+            "filtered_std": 22.73881880672515,
+            "reduction_percentage": 9.932704808338057
+        },
+        "wy": {
+            "unit": "deg/s",
+            "original_std": 21.917686097032593,
+            "filtered_std": 21.07117238568039,
+            "reduction_percentage": 3.8622403277634785
+        },
+        "wz": {
+            "unit": "deg/s",
+            "original_std": 108.14112363295169,
+            "filtered_std": 106.70364720455841,
+            "reduction_percentage": 1.3292597488373687
+        }
+    }
+}
