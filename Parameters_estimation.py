@@ -230,7 +230,7 @@ def save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov):
 def main(outlier_rejection=True):
 
     # Read the previously saved data
-    filename = "tests_data/henrique/optimized_ino_aquisition_rest.csv"
+    filename = "real_time_orientation_est/experiment_20261217_112736.csv"
     #filename = "tests_data/henrique/optimized_aquisition_rest_2.csv"
 
     Noise_data = np.loadtxt(

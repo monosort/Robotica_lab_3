@@ -11,6 +11,27 @@ from inclinometer import inclinometer
 from simulation import load_parameters, process
 from visualization import live_display
 
+import csv
+from datetime import datetime
+
+def get_readings():
+    filename = datetime.now().strftime("experiment_%Y%m%d_%H%M%S.csv")
+
+    with open(filename, "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["time_us", "ax_mg", "ay_mg", "az_mg",
+                         "gx_dps", "gy_dps", "gz_dps"])
+
+        for fields in lines:
+            if len(fields) == 7:
+                t = float(fields[0])
+                values = np.array(convert_raw_imu(*map(float, fields[1:])))
+
+                writer.writerow([t, *values])
+                file.flush()
+
+                yield t, values
+
 
 def initial_orientation(readings):
     acc_bias, _, _, _ = load_parameters()
@@ -24,10 +45,7 @@ if __name__ == "__main__":
     port = sys.argv[1] if len(sys.argv) > 1 else PORT
     with serial.Serial(port, BAUD_RATE) as ser:
         lines = (line.split() for line in iter(ser.readline, b""))
-        readings = (
-            (float(fields[0]), np.array(convert_raw_imu(*map(float, fields[1:]))))
-            for fields in lines if len(fields) == 7
-        )
+        readings = get_readings()
 
         print("Hold still for initial alignment.")
         initial = initial_orientation(readings)
