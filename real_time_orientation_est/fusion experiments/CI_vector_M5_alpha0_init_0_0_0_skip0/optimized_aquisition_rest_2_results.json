@@ -1,0 +1,122 @@
+{
+    "rotation_per_sample_deg": {
+        "mean": 0.000567027131445583,
+        "std": 0.00023733796047754682,
+        "min": 2.1779053205013338e-05,
+        "max": 0.0015509609847623787,
+        "median": 0.0005445703142837737,
+        "p95": 0.0009864647155750886
+    },
+    "steps_over_5_deg": 0,
+    "steps_over_10_deg": 0,
+    "configuration": {
+        "filename": "optimized_aquisition_rest_2.csv",
+        "filter": "causal SMA",
+        "M": 5,
+        "acc_model": "vector",
+        "K_acc_deg": 10.0,
+        "alpha": 0.0,
+        "initial_roll_pitch_yaw_deg": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "skip": 0,
+        "initial_std_deg": 0.2,
+        "residual_bias_std_dps": 0.03,
+        "ci_model": "local isotropic tilt, independent gyro integration"
+    },
+    "samples": 1817,
+    "duration_s": 10.331708,
+    "mean_rate_hz": 175.7695823381768,
+    "gyro_fallback_count": 0,
+    "specific_force_outside_0.9_to_1.1_g_pct": 0.0,
+    "final_unwrapped_angles_deg": {
+        "accelerometer_roll_pitch": [
+            0.24797079544199524,
+            0.10165220022419824
+        ],
+        "gyroscope_roll_pitch_yaw": [
+            0.12444566800107407,
+            -0.3724759469967142,
+            -0.2532722671804224
+        ],
+        "ci_roll_pitch_yaw": [
+            0.12444566800107407,
+            -0.3724759469967142,
+            -0.2532722671804224
+        ]
+    },
+    "tilt_correction_from_gyro_deg": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+    },
+    "statistics": {
+        "weight_acc": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+        },
+        "weight_gyro": {
+            "mean": 1.0,
+            "std": 7.11857503307521e-17,
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000002,
+            "median": 1.0,
+            "p95": 1.0000000000000002
+        },
+        "specific_force_g": {
+            "mean": 1.0000726631111296,
+            "std": 0.0009983294543895673,
+            "min": 0.9962284219282727,
+            "max": 1.0057988723061708,
+            "median": 1.0001360104600938,
+            "p95": 1.001601664799303
+        },
+        "tilt_disagreement_deg": {
+            "mean": 0.34490946180333526,
+            "std": 0.1332607691585515,
+            "min": 0.014006303707118566,
+            "max": 0.7082138323815552,
+            "median": 0.3569652207792734,
+            "p95": 0.5521387308989903
+        },
+        "acc_variance_rad2": {
+            "mean": 2.8704491822677636e-06,
+            "std": 8.635426442731521e-07,
+            "min": 1.5695695630864323e-06,
+            "max": 8.855960042740822e-06,
+            "median": 2.7835620081320285e-06,
+            "p95": 4.449369163620334e-06
+        },
+        "gyro_variance_rad2": {
+            "mean": 2.206678970923347e-05,
+            "std": 8.802114207623406e-06,
+            "min": 1.2184696791468344e-05,
+            "max": 4.171022182468726e-05,
+            "median": 1.9623198877277095e-05,
+            "p95": 3.883856044683904e-05
+        },
+        "ci_variance_rad2": {
+            "mean": 2.206678970923347e-05,
+            "std": 8.802114207623406e-06,
+            "min": 1.2184696791468344e-05,
+            "max": 4.171022182468726e-05,
+            "median": 1.9623198877277095e-05,
+            "p95": 3.883856044683904e-05
+        }
+    },
+    "notes": [
+        "The weights apply to tilt only. Gravity gives no absolute heading.",
+        "Tilt disagreement is the angle between the two predicted up directions.",
+        "Statistics exclude non-finite values. Disagreement is undefined at zero force.",
+        "These are model variances and differences between estimates, not measured errors."
+    ]
+}

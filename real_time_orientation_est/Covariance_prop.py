@@ -1,10 +1,12 @@
 import numpy as np
 
+K_ACC_DEG = 10.0
+
 ###################################################################################################
 # Accelerometer angular uncertainty
 ###################################################################################################
 
-def accelerometer_variance(acc, acc_cov, M):
+def accelerometer_variance(acc, acc_cov, M, *, model="magnitude", R_gyro=None):
 
     # Acceleration magnitude
     magnitude = np.linalg.norm(acc)
@@ -27,11 +29,19 @@ def accelerometer_variance(acc, acc_cov, M):
     # Equivalent angular variance
     var_acc = np.trace(P_acc) / 2
 
-    # Deviation from the expected gravitational acceleration
-    deviation = abs(magnitude - 1000) / 1000
+    if model == "vector":
+        if R_gyro is None:
+            raise ValueError("Vector model requires a body-to-world rotation")
+        # Expected specific force at rest, expressed in body coordinates (mg).
+        expected = R_gyro.inv().apply([0.0, 0.0, 1000.0])
+        deviation = np.linalg.norm(acc - expected) / 1000.0
+    elif model == "magnitude":
+        deviation = abs(magnitude - 1000) / 1000
+    else:
+        raise ValueError(f"Unknown acceleration model: {model}")
 
     # Penalty for linear acceleration disturbances
-    K_acc = np.deg2rad(10)
+    K_acc = np.deg2rad(K_ACC_DEG)
 
     var_acc += (K_acc * deviation)**2
 

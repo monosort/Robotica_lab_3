@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial.transform import Rotation
+from Covariance_prop import K_ACC_DEG
 
 
 COLUMNS = [
@@ -33,7 +35,7 @@ def save_run(estimates, args, initial_std, bias_std):
     times = np.array([t for t, _ in rows])
     data = np.stack([v for _, v in rows])
     initial = "_".join(map(number, args.initial))
-    folder = args.output / (f"CI_M{args.M}_alpha{number(args.alpha)}"
+    folder = args.output / (f"CI_{args.acc_model}_M{args.M}_alpha{number(args.alpha)}"
                             f"_init_{initial}_skip{args.skip}")
     folder.mkdir(parents=True, exist_ok=True)
     prefix = folder / Path(args.file).stem
@@ -42,9 +44,17 @@ def save_run(estimates, args, initial_std, bias_std):
                delimiter=",", fmt="%.12g")
 
     duration = float(times[-1] - times[0])
+    # Relative 3D rotations avoid spurious jumps at Euler angle wraps.
+    rotations = Rotation.from_euler("xyz", data[:, 5:8], degrees=True)
+    steps = (np.rad2deg((rotations[:-1].inv() * rotations[1:]).magnitude())
+             if len(times) > 1 else np.empty(0))
     report = {
+        "rotation_per_sample_deg": summary(steps),
+        "steps_over_5_deg": int(np.count_nonzero(steps > 5)),
+        "steps_over_10_deg": int(np.count_nonzero(steps > 10)),
         "configuration": {
             "filename": Path(args.file).name, "filter": "causal SMA", "M": args.M,
+            "acc_model": args.acc_model, "K_acc_deg": K_ACC_DEG,
             "alpha": args.alpha, "initial_roll_pitch_yaw_deg": list(args.initial),
             "skip": args.skip, "initial_std_deg": initial_std,
             "residual_bias_std_dps": bias_std,

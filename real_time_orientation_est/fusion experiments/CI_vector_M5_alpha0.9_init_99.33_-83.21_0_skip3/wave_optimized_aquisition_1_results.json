@@ -1,0 +1,122 @@
+{
+    "rotation_per_sample_deg": {
+        "mean": 0.5619032493133813,
+        "std": 0.4118476097952692,
+        "min": 0.009311463035074586,
+        "max": 2.7936769050231156,
+        "median": 0.48778901203669855,
+        "p95": 1.314187359219921
+    },
+    "steps_over_5_deg": 0,
+    "steps_over_10_deg": 0,
+    "configuration": {
+        "filename": "wave_optimized_aquisition_1.csv",
+        "filter": "causal SMA",
+        "M": 5,
+        "acc_model": "vector",
+        "K_acc_deg": 10.0,
+        "alpha": 0.9,
+        "initial_roll_pitch_yaw_deg": [
+            99.33,
+            -83.21,
+            0.0
+        ],
+        "skip": 3,
+        "initial_std_deg": 0.2,
+        "residual_bias_std_dps": 0.03,
+        "ci_model": "local isotropic tilt, independent gyro integration"
+    },
+    "samples": 2717,
+    "duration_s": 15.578988,
+    "mean_rate_hz": 174.3373831470953,
+    "gyro_fallback_count": 0,
+    "specific_force_outside_0.9_to_1.1_g_pct": 48.656606551343394,
+    "final_unwrapped_angles_deg": {
+        "accelerometer_roll_pitch": [
+            -263.3332220957084,
+            -14.630404652038452
+        ],
+        "gyroscope_roll_pitch_yaw": [
+            110.03288732409345,
+            -67.99453776860727,
+            -24.43852133440269
+        ],
+        "ci_roll_pitch_yaw": [
+            -250.30325102393525,
+            -67.54757976036443,
+            335.87263757573305
+        ]
+    },
+    "tilt_correction_from_gyro_deg": {
+        "mean": 1.1690097761267482,
+        "std": 0.6477767827948016,
+        "min": 0.022917724873153446,
+        "max": 2.8165061777739884,
+        "median": 1.1562612223243964,
+        "p95": 2.2563308312574066
+    },
+    "statistics": {
+        "weight_acc": {
+            "mean": 0.2914040746384922,
+            "std": 0.30140665761207497,
+            "min": 0.0027493308815037406,
+            "max": 0.972921180219329,
+            "median": 0.17496537076642094,
+            "p95": 0.8522285921977758
+        },
+        "weight_gyro": {
+            "mean": 0.708595925361508,
+            "std": 0.301406657612075,
+            "min": 0.0270788197806709,
+            "max": 0.9972506691184962,
+            "median": 0.825034629233579,
+            "p95": 0.9898790014646478
+        },
+        "specific_force_g": {
+            "mean": 1.1198706218335612,
+            "std": 0.398417561256876,
+            "min": 0.1369566686349922,
+            "max": 3.6681130703173905,
+            "median": 1.0287480204680055,
+            "p95": 1.8882678219215863
+        },
+        "tilt_disagreement_deg": {
+            "mean": 14.968577222857764,
+            "std": 15.62017267449345,
+            "min": 0.02609293304949806,
+            "max": 77.42139652062623,
+            "median": 8.873001085356096,
+            "p95": 50.45084858020756
+        },
+        "acc_variance_rad2": {
+            "mean": 0.010713372237983406,
+            "std": 0.02450667592789409,
+            "min": 3.2083809645520326e-06,
+            "max": 0.24826872113414813,
+            "median": 0.0015157970124359777,
+            "p95": 0.056848152710748154
+        },
+        "gyro_variance_rad2": {
+            "mean": 3.456343360195396e-05,
+            "std": 1.9974615877537153e-05,
+            "min": 1.2184696791468344e-05,
+            "max": 7.921919656123544e-05,
+            "median": 2.898190067291807e-05,
+            "p95": 7.268516593804038e-05
+        },
+        "ci_variance_rad2": {
+            "mean": 0.0002829923800750742,
+            "std": 0.00022678234562866596,
+            "min": 3.4683353273613254e-06,
+            "max": 0.0007853826416546915,
+            "median": 0.00020776014773403608,
+            "p95": 0.0007011854184612665
+        }
+    },
+    "notes": [
+        "The weights apply to tilt only. Gravity gives no absolute heading.",
+        "Tilt disagreement is the angle between the two predicted up directions.",
+        "Statistics exclude non-finite values. Disagreement is undefined at zero force.",
+        "These are model variances and differences between estimates, not measured errors."
+    ]
+}

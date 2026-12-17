@@ -27,7 +27,7 @@ class Estimate(NamedTuple):
 # Argument parsing
 ###################################################################################################
 
-def parse_arguments():
+def parse_arguments(argv=None):
 
     parser = argparse.ArgumentParser(
         description="Replay IMU measurements live or export an offline fusion experiment"
@@ -81,7 +81,11 @@ def parse_arguments():
                         help="Save offline figures without opening windows")
     parser.add_argument("--output", type=Path, default=ROOT / "fusion experiments",
                         help="Parent directory for offline runs")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--acc-model", choices=("vector", "magnitude"), default="vector",
+        help="Accelerometer variance penalty based on gravity vector (default) or magnitude"
+    )
+    args = parser.parse_args(argv)
     if args.no_show and not args.offline:
         parser.error("--no-show requires --offline")
     if not np.isfinite(args.initial).all():
@@ -199,7 +203,7 @@ def replay_csv(filename, speed=1.0, skip=0):
 # Real-time measurement processing
 ###################################################################################################
 
-def process(samples, M=3, initial=(0, 0, 0), alpha=0.5):
+def process(samples, M=3, initial=(0, 0, 0), alpha=0.5, acc_model="vector"):
 
     # Load calibration parameters and covariance matrices
     acc_bias, gyro_bias, acc_cov, gyro_cov = load_parameters()
@@ -325,7 +329,7 @@ def process(samples, M=3, initial=(0, 0, 0), alpha=0.5):
         var_acc = accelerometer_variance(
             acc_filtered,
             acc_cov,
-            len(window)
+            len(window), model=acc_model, R_gyro=R
         )
 
         # Gyroscope angular variance
@@ -375,12 +379,12 @@ def process(samples, M=3, initial=(0, 0, 0), alpha=0.5):
         yield Estimate(t, values, ci.rotation)
 
 
-def main():
-    args = parse_arguments()
+def main(argv=None):
+    args = parse_arguments(argv)
     speed = None if args.offline else args.speed
     samples = replay_csv(args.file, speed, args.skip)
-    estimates = process(samples, args.M, args.initial, args.alpha)
-    print(f"{args.file} | SMA {args.M} | CI alpha = {args.alpha}")
+    estimates = process(samples, args.M, args.initial, args.alpha, args.acc_model)
+    print(f"{args.file} | SMA {args.M} | CI alpha = {args.alpha} | {args.acc_model}")
     if not args.offline:
         live_display(estimates)
         return
@@ -388,7 +392,7 @@ def main():
     from experiment_results import save_run
     times, data, prefix = save_run(estimates, args, INITIAL_STD_DEG, BIAS_STD_DPS)
     print(f"{len(times)} samples, {times[-1]:.3f} s | {prefix.parent}")
-    description = (f"{prefix.name}    |    SMA {args.M}    |    CI α = {args.alpha}"
+    description = (f"{prefix.name}    |    SMA {args.M}    |    CI alpha = {args.alpha}    |    {args.acc_model}"
                    f"    |    {times[-1]:.2f} s")
     plot_run(times, data, description, prefix, show=not args.no_show)
 
