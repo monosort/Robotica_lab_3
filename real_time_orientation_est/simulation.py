@@ -12,7 +12,7 @@ from Covariance_prop import accelerometer_variance, gyroscope_variance
 from sensor_fusion import fuse_orientation
 from visualization import live_display, plot_run
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 INITIAL_STD_DEG = 0.2
 BIAS_STD_DPS = 0.03
 

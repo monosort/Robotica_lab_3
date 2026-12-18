@@ -136,7 +136,8 @@ def median(data, M):
     filtered = median_filter(
         data,
         size=(M, 1),
-        mode="nearest"
+        mode="nearest",
+        origin=(M // 2,0)
     )
 
     return filtered
@@ -152,7 +153,8 @@ def sma(data, M):
         data,
         size=M,
         axis=0,
-        mode="nearest"
+        mode="nearest",
+        origin=M // 2
     )
 
     return filtered

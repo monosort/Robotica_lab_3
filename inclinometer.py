@@ -110,8 +110,6 @@ def inclinometer(acc_data):
         np.sqrt(ay**2 + az**2)
     )
 
-    # Angular unwrapping
-    roll = np.unwrap(roll)
 
     # Acceleration magnitude
     magnitude = np.sqrt(ax**2 + ay**2 + az**2)

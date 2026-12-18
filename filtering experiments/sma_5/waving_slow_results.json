@@ -1,0 +1,45 @@
+{
+    "configuration": {
+        "filename": "tests_data/henrique/other_IMU/waving_slow.csv",
+        "filter": "sma",
+        "M": 5
+    },
+    "results": {
+        "X": {
+            "unit": "mg",
+            "original_std": 418.1861070017121,
+            "filtered_std": 415.9342629332066,
+            "reduction_percentage": 0.5384789285925069
+        },
+        "Y": {
+            "unit": "mg",
+            "original_std": 440.36775827960207,
+            "filtered_std": 435.80771787439295,
+            "reduction_percentage": 1.0355073275627555
+        },
+        "Z": {
+            "unit": "mg",
+            "original_std": 472.8866228654728,
+            "filtered_std": 464.96240517662443,
+            "reduction_percentage": 1.6757119583614601
+        },
+        "wx": {
+            "unit": "deg/s",
+            "original_std": 28.007304534717154,
+            "filtered_std": 26.943217445333865,
+            "reduction_percentage": 3.7993198812269613
+        },
+        "wy": {
+            "unit": "deg/s",
+            "original_std": 18.06869877399614,
+            "filtered_std": 17.562875230490658,
+            "reduction_percentage": 2.7994464340367777
+        },
+        "wz": {
+            "unit": "deg/s",
+            "original_std": 33.98407997477068,
+            "filtered_std": 33.8191728383202,
+            "reduction_percentage": 0.4852482002540761
+        }
+    }
+}

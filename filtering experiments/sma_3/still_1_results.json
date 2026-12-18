@@ -1,0 +1,45 @@
+{
+    "configuration": {
+        "filename": "tests_data/henrique/other_IMU/still_1.csv",
+        "filter": "sma",
+        "M": 3
+    },
+    "results": {
+        "X": {
+            "unit": "mg",
+            "original_std": 2.5222142003946098,
+            "filtered_std": 1.6438517560474948,
+            "reduction_percentage": 34.825053487118254
+        },
+        "Y": {
+            "unit": "mg",
+            "original_std": 2.566459341891074,
+            "filtered_std": 1.714531244114708,
+            "reduction_percentage": 33.194685139591186
+        },
+        "Z": {
+            "unit": "mg",
+            "original_std": 2.503915290761494,
+            "filtered_std": 1.4778007457463296,
+            "reduction_percentage": 40.980401725295636
+        },
+        "wx": {
+            "unit": "deg/s",
+            "original_std": 0.1237467758426055,
+            "filtered_std": 0.07281361205039126,
+            "reduction_percentage": 41.159184508367744
+        },
+        "wy": {
+            "unit": "deg/s",
+            "original_std": 0.129379133252366,
+            "filtered_std": 0.07404554953992315,
+            "reduction_percentage": 42.76855341464497
+        },
+        "wz": {
+            "unit": "deg/s",
+            "original_std": 0.11926036145410668,
+            "filtered_std": 0.07090467674820274,
+            "reduction_percentage": 40.546317415373586
+        }
+    }
+}

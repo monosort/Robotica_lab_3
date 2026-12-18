@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 
 ###################################################################################################
@@ -34,7 +35,8 @@ def stationary_mask(samples, threshold=3.5):
 ###################################################################################################
 
 def plot_data(time_s, raw, keep_acc=None, keep_gyro=None,
-              lower_bound=None, upper_bound=None, outliers=None):
+              lower_bound=None, upper_bound=None, outliers=None,
+              filename="still"):
 
     X, Y, Z, wx, wy, wz = raw.T
 
@@ -131,6 +133,14 @@ def plot_data(time_s, raw, keep_acc=None, keep_gyro=None,
         plt.tight_layout()
 
     plt.show()
+
+    output_dir = Path(__file__).parent / "parameter_estimation_results"
+    output_dir.mkdir(exist_ok=True)
+
+    fig.savefig(output_dir / f"{filename}_plot.png",
+                dpi=300, bbox_inches="tight")
+
+    
 ###################################################################################################
 # Parameter estimation
 ###################################################################################################
@@ -230,7 +240,8 @@ def save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov):
 def main(outlier_rejection=True):
 
     # Read the previously saved data
-    filename = "real_time_orientation_est/experiment_20261217_112736.csv"
+    #filename = "tests_data/henrique/other_IMU/still_1.csv"
+    filename = "tests_data/henrique/other_IMU/still_2.csv"
     #filename = "tests_data/henrique/optimized_aquisition_rest_2.csv"
 
     Noise_data = np.loadtxt(
@@ -266,14 +277,15 @@ def main(outlier_rejection=True):
         outliers = np.hstack((outliers_acc, outliers_gyro))
 
         plot_data(time_s, raw, keep_acc, keep_gyro,
-                  lower_bound, upper_bound, outliers)
+            lower_bound, upper_bound, outliers,
+            filename=Path(filename).stem)
 
     else:
 
         acc_clean = acc_raw
         gyro_clean = gyro_raw
 
-        plot_data(time_s, raw)
+        plot_data(time_s, raw, filename=Path(filename).stem + "_no_rejection")
 
     # Parameter estimation
     acc_parameters, gyro_parameters, acc_cov, gyro_cov = estimate_parameters(
@@ -281,7 +293,7 @@ def main(outlier_rejection=True):
     )
 
     # Saving parameters
-    save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov)
+    #save_parameters(acc_parameters, gyro_parameters, acc_cov, gyro_cov)
 
 
 ###################################################################################################
