@@ -174,8 +174,75 @@ def orientation(time_s, gyro_data, initial_angles):
     roll = np.unwrap(roll)
     yaw = np.unwrap(yaw)
 
-    return roll, pitch, yaw
+    return (roll, pitch, yaw), rotations
 
+
+###################################################################################################
+# Analysis of Euler-ZYX singularities
+###################################################################################################
+
+def analyse_results(time_s, angles, rotations):
+
+    roll = np.rad2deg(angles[0])
+    pitch = np.rad2deg(angles[1])
+    yaw = np.rad2deg(angles[2])
+
+    experiments = [
+        ("Negative pitch", [16, 17, 17.5, 18, 18.5, 19, 19.357, 19.5, 20], 18.5, 19.357),
+        ("Positive pitch", [23, 24, 24.75, 25, 25.2, 25.4, 25.6, 25.929, 27], 25.2, 25.6)
+    ]
+
+    for name, samples, t1, t2 in experiments:
+
+        print(f"\n{name.upper()}")
+        print("Time (s) | Roll (deg) | Pitch (deg) | Yaw (deg)")
+
+        # Display the selected measurements
+        for t in samples:
+
+            k = np.argmin(np.abs(time_s - t))
+
+            print(
+                f"{time_s[k]:8.3f} | "
+                f"{roll[k]:10.3f} | "
+                f"{pitch[k]:11.3f} | "
+                f"{yaw[k]:9.3f}"
+            )
+
+        # Identify the extreme pitch within the interval
+        indices = np.where(
+            (time_s >= samples[0]) &
+            (time_s <= samples[-1])
+        )[0]
+
+        if name == "Negative pitch":
+            k = indices[np.argmin(pitch[indices])]
+        else:
+            k = indices[np.argmax(pitch[indices])]
+
+        distance = 90 - abs(pitch[k])
+
+        print(f"\nExtreme pitch: {pitch[k]:.4f} deg")
+        print(f"Time: {time_s[k]:.4f} s")
+        print(f"Distance to singularity: {distance:.4f} deg")
+
+        # Compare two orientations
+        k1 = np.argmin(np.abs(time_s - t1))
+        k2 = np.argmin(np.abs(time_s - t2))
+
+        delta_roll = roll[k2] - roll[k1]
+        delta_pitch = pitch[k2] - pitch[k1]
+        delta_yaw = yaw[k2] - yaw[k1]
+
+        # Relative rotation calculated from the quaternions
+        delta_R = rotations[k1].inv() * rotations[k2]
+        rotation_angle = np.rad2deg(delta_R.magnitude())
+
+        print(f"\nOrientation change ({time_s[k1]:.3f} - {time_s[k2]:.3f} s)")
+        print(f"Roll variation: {delta_roll:.4f} deg")
+        print(f"Pitch variation: {delta_pitch:.4f} deg")
+        print(f"Yaw variation: {delta_yaw:.4f} deg")
+        print(f"Quaternion-based rotation: {rotation_angle:.4f} deg")
 
 ###################################################################################################
 # Orientation statistics
@@ -279,14 +346,14 @@ def main():
     gyro_filtered = sma(gyro_unbiased, args.M)
 
     # Calculate orientation without filtering
-    raw_angles = orientation(
+    raw_angles, raw_rotations = orientation(
         time_s,
         gyro_unbiased,
         initial_angles
     )
 
     # Calculate orientation with filtering
-    filtered_angles = orientation(
+    filtered_angles, filtered_rotations = orientation(
         time_s,
         gyro_filtered,
         initial_angles
@@ -300,6 +367,9 @@ def main():
     print("\nFILTERED MEASUREMENTS")
 
     orientation_statistics(*filtered_angles)
+
+    # Analyse the filtered orientation
+    analyse_results(time_s, filtered_angles, filtered_rotations)
 
     # Plot results
     plot_data(time_s, raw_angles, filtered_angles, args.M)
